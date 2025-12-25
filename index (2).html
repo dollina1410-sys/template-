@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Візуальна стратегія Blackwood</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React та Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide іконки -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .icon-container svg { width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div id="root">
+        <div class="flex items-center justify-center min-h-screen text-slate-400 font-medium">
+            Завантаження стратегії...
+        </div>
+    </div>
+
+    <script type="text/babel">
+        // Покращений компонент іконок з перевіркою завантаження бібліотеки
+        const Icon = ({ name, className }) => {
+            const [svg, setSvg] = React.useState('');
+            
+            React.useEffect(() => {
+                const checkLucide = setInterval(() => {
+                    if (window.lucide && window.lucide.icons) {
+                        const iconData = window.lucide.icons[name] || window.lucide.icons['HelpCircle'];
+                        if (iconData) {
+                            setSvg(iconData.toSvg({ class: className }));
+                            clearInterval(checkLucide);
+                        }
+                    }
+                }, 100);
+                return () => clearInterval(checkLucide);
+            }, [name, className]);
+
+            return <div className="icon-container inline-block" dangerouslySetInnerHTML={{ __html: svg }} />;
+        };
+
+        const App = () => {
+            const benchmarks = [
+                {
+                    brand: "Bagllet",
+                    focus: "Техно-логіка",
+                    url: "bagllet.com",
+                    fullUrl: "https://bagllet.com/product/bg210em/",
+                    whatToTake: "Ієрархія блоків. Окремо сторітелінг, окремо — чіткі параметри. Відчуття надійності через структуру.",
+                    icon: "Settings",
+                    iconColor: "text-blue-600",
+                    color: "bg-blue-50",
+                    borderColor: "border-blue-200"
+                },
+                {
+                    brand: "Lona Prist",
+                    focus: "Арт-мінімалізм",
+                    url: "lonaprist.com",
+                    fullUrl: "https://lonaprist.com/products/small-nicole-in-brown?variant=45091640869176",
+                    whatToTake: "Сприйняття сумки як скульптури. Тексти про натхнення формою та лініями. Інтелектуальний вайб.",
+                    icon: "Palette",
+                    iconColor: "text-purple-600",
+                    color: "bg-purple-50",
+                    borderColor: "border-purple-200"
+                },
+                {
+                    brand: "Kate Kore",
+                    focus: "Mood & Utility",
+                    url: "katekore.com",
+                    fullUrl: "https://katekore.com/product/square-tote-dark-chocolate-suede/",
+                    whatToTake: "Тональність. Опис того, як сумка 'почувається' в руках. Поєднання естетики та повсякденної зручності.",
+                    icon: "Smile",
+                    iconColor: "text-orange-600",
+                    color: "bg-orange-50",
+                    borderColor: "border-orange-200"
+                },
+                {
+                    brand: "VONA (Kapsula)",
+                    focus: "Lifestyle Context",
+                    url: "kapsula.com.ua",
+                    fullUrl: "https://kapsula.com.ua/tovar/vs-v3801-03011/",
+                    whatToTake: "Акцент на поєднанні з гардеробом. Сумка не сама по собі, а як частина стильного образу.",
+                    icon: "Eye",
+                    iconColor: "text-emerald-600",
+                    color: "bg-emerald-50",
+                    borderColor: "border-emerald-200"
+                }
+            ];
+
+            const structureSteps = [
+                { id: 1, title: "Storytelling (Lona Prist style)", desc: "Легенда про породу дерева та філософію форми.", icon: "BookOpen" },
+                { id: 2, title: "Техпаспорт (Bagllet style)", desc: "Матеріали, розміри, фурнітура — чітко по пунктах.", icon: "Info" },
+                { id: 3, title: "Lifestyle (Kate Kore style)", desc: "Як носити та що відчуває власниця.", icon: "Smile" },
+                { id: 4, title: "Практичність (VONA style)", desc: "Що влізе? (iPhone Pro, гаманець, ключі).", icon: "Package" },
+                { id: 5, title: "Вага & Догляд", desc: "Зняття страху 'важкого дерева' + поради.", icon: "Weight" }
+            ];
+
+            return (
+                <div className="min-h-screen p-4 md:p-8 text-slate-900 animate-in fade-in duration-700">
+                    <div className="max-w-5xl mx-auto space-y-12">
+                        
+                        {/* Header */}
+                        <div className="text-center space-y-4">
+                            <div className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider">
+                                Benchmark Analysis
+                            </div>
+                            <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+                                Візуальна стратегія <span className="text-indigo-600">Blackwood</span>
+                            </h1>
+                            <p className="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
+                                Обрала 4 бренди,які сподобалися візуально.
+                            </p>
+                        </div>
+
+                        {/* 1. Market Benchmarks */}
+                        <section className="space-y-6">
+                            <h2 className="text-2xl font-bold flex items-center gap-3">
+                                <div className="w-2 h-8 bg-indigo-600 rounded-full" />
+                                Взірці для натхнення
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {benchmarks.map((b, idx) => (
+                                    <div key={idx} className={`${b.color} border ${b.borderColor} p-6 rounded-3xl transition-all hover:shadow-md hover:border-indigo-300 group relative`}>
+                                        <div className="flex justify-between items-start mb-4">
+                                            <div className="p-3 bg-white rounded-2xl shadow-sm">
+                                                <Icon name={b.icon} className={`w-7 h-7 ${b.iconColor}`} />
+                                            </div>
+                                            <a 
+                                                href={b.fullUrl} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                className="text-[10px] font-bold text-slate-400 flex items-center gap-1 hover:text-indigo-600 transition-colors uppercase bg-white/50 px-2 py-1 rounded-lg border border-slate-100"
+                                            >
+                                                {b.url} <Icon name="ExternalLink" className="w-3 h-3 ml-1" />
+                                            </a>
+                                        </div>
+                                        <a href={b.fullUrl} target="_blank" rel="noopener noreferrer" className="block group">
+                                            <h3 className="font-bold text-xl mb-1 group-hover:text-indigo-600 transition-colors flex items-center gap-2">
+                                                {b.brand}
+                                            </h3>
+                                        </a>
+                                        <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-3">{b.focus}</p>
+                                        <div className="h-px bg-slate-200 w-full mb-4 opacity-50" />
+                                        <p className="text-sm text-slate-700 leading-relaxed font-medium">
+                                            <span className="text-slate-400 mr-2">Що беремо:</span>
+                                            {b.whatToTake}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* 2. Ideal Card Structure */}
+                        <section className="space-y-6">
+                            <h2 className="text-2xl font-bold flex items-center gap-3">
+                                <div className="w-2 h-8 bg-emerald-500 rounded-full" />
+                                Формула ідеального тексту
+                            </h2>
+                            <div className="bg-white border border-slate-200 rounded-[2rem] p-6 md:p-10 shadow-xl shadow-slate-200/50 relative overflow-hidden">
+                                <div className="relative space-y-6">
+                                    {structureSteps.map((step, idx) => (
+                                        <div key={idx} className="flex items-start gap-6 group">
+                                            <div className="flex-none w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 font-black text-xl group-hover:bg-indigo-600 group-hover:text-white transition-all transform group-hover:rotate-6">
+                                                {step.id}
+                                            </div>
+                                            <div className="flex-1 pb-6 border-b border-slate-100 last:border-0">
+                                                <div className="flex items-center gap-2 mb-2 text-indigo-500">
+                                                    <Icon name={step.icon} className="w-6 h-6" />
+                                                    <h4 className="font-bold text-lg text-slate-800 ml-2">{step.title}</h4>
+                                                </div>
+                                                <p className="text-slate-500 leading-relaxed">{step.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* 3. Case Study */}
+                        <section className="space-y-6">
+                            <h2 className="text-2xl font-bold flex items-center gap-3">
+                                <div className="w-2 h-8 bg-rose-500 rounded-full" />
+                                Кейс: Aurora Purple Heart
+                            </h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="bg-slate-200/50 p-8 rounded-3xl border border-slate-200">
+                                    <h3 className="font-bold text-slate-400 mb-6 uppercase tracking-widest text-sm">
+                                        Було (Технічно)
+                                    </h3>
+                                    <ul className="space-y-4 text-sm text-slate-500 font-medium">
+                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Складна назва без пояснень</li>
+                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> "Дерево Амарант" — клієнт не знає цінності</li>
+                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Параметри в загальному списку</li>
+                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Відсутність lifestyle-емоцій</li>
+                                    </ul>
+                                </div>
+                                <div className="bg-indigo-950 text-white p-8 rounded-3xl shadow-2xl relative overflow-hidden group">
+                                    <h3 className="font-bold text-indigo-400 mb-6 uppercase tracking-widest text-sm">
+                                        Стане (Blackwood Style)
+                                    </h3>
+                                    <ul className="space-y-4 text-sm relative z-10 font-medium">
+                                        <li className="flex gap-3 items-start">
+                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
+                                            <span><strong>Легенда Амаранту:</strong> Історія про дерево "Пурпурне серце".</span>
+                                        </li>
+                                        <li className="flex gap-3 items-start">
+                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
+                                            <span><strong>Сенсорність:</strong> Відчуття шкіри та гладкості смоли.</span>
+                                        </li>
+                                        <li className="flex gap-3 items-start">
+                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
+                                            <span><strong>Контекст:</strong> "Ідеальна для театру чи прогулянки".</span>
+                                        </li>
+                                        <li className="flex gap-3 items-start">
+                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
+                                            <span><strong>Вага-трігер:</strong> "Легша за літрову пляшку води" (559г).</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* 4. Weight Trigger */}
+                        <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-[2.5rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center gap-8 justify-between shadow-2xl shadow-emerald-200">
+                            <div className="space-y-4 text-center md:text-left">
+                                <h3 className="text-3xl font-black uppercase tracking-tighter leading-none">
+                                    Головний інструмент: <br/> ВАГА
+                                </h3>
+                                <p className="opacity-90 text-sm max-w-sm leading-relaxed">
+                                    Дерево асоціюється з вагою. Наше завдання — зруйнувати цей міф у перших трьох реченнях.
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-6 bg-white/10 p-6 rounded-[2rem] backdrop-blur-md border border-white/20">
+                                <div className="text-right">
+                                    <div className="text-5xl font-black italic leading-none tracking-tighter">559г</div>
+                                    <div className="text-[10px] font-black uppercase tracking-widest opacity-60 mt-1 text-center leading-none">Вага AURORA</div>
+                                </div>
+                                <Icon name="ArrowRight" className="w-8 h-8 text-emerald-300" />
+                                <div className="text-base font-bold leading-tight">
+                                    "Легша за ваш <br/>ноутбук"
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Footer */}
+                        <div className="text-center py-8 border-t border-slate-200">
+                            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em]">
+                                Порівнювала опис з Aurora Purple Heart Bordeaux
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
